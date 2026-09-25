@@ -31,6 +31,8 @@ def search_sentinel2(
         bbox=bbox,
         datetime=f"{start.isoformat()}/{end.isoformat()}",
         query={"eo:cloud_cover": {"lte": max_cloud_cover}},
+        sortby=["+datetime", "+properties.eo:cloud_cover"],
+        fields={"exclude": ["geometry"]},
         max_items=limit,
     )
     results: list[dict[str, Any]] = []
