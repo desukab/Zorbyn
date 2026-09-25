@@ -1,7 +1,7 @@
 [project]
 name = "zorbyn"
-version = "0.1.0"
-description = "Physical-world investment intelligence and geospatial research engine"
+version = "0.2.0"
+description = "Physical-world reality intelligence and evidence engine"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
@@ -9,6 +9,7 @@ dependencies = [
   "pydantic-settings>=2.7,<3",
   "httpx>=0.28,<1",
   "numpy>=2,<3",
+  "scipy>=1.14,<2",
   "pandas>=2.2,<3",
   "shapely>=2.0,<3",
   "geopandas>=1.0,<2",
