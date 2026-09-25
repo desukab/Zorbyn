@@ -1,0 +1,24 @@
+[project]
+name = "zorbyn"
+version = "0.1.0"
+description = "Physical-world investment intelligence and geospatial research engine"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "pydantic-settings>=2.7,<3",
+  "httpx>=0.28,<1",
+  "numpy>=2,<3",
+  "pandas>=2.2,<3",
+  "shapely>=2.0,<3",
+  "geopandas>=1.0,<2",
+  "pyproj>=3.7,<4",
+  "pystac-client>=0.8,<1",
+  "rasterio>=1.4,<2",
+]
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+[tool.ruff]
+line-length = 100
+[tool.pytest.ini_options]
+testpaths = ["tests"]
