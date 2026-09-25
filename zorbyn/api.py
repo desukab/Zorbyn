@@ -1,7 +1,13 @@
 from fastapi import FastAPI
 from zorbyn.config import settings
+from zorbyn.api.v1.assets import router as assets_router
+from zorbyn.api.v1.watch import router as watch_router
+from zorbyn.api.v1.health import router as health_router
 
-app = FastAPI(title="Zorbyn API", version="0.1.0")
+app = FastAPI(title="Zorbyn API", version="0.2.0")
+app.include_router(assets_router, prefix="/api/v1")
+app.include_router(watch_router, prefix="/api/v1")
+app.include_router(health_router, prefix="/api/v1")
 
 @app.get("/health")
 def health() -> dict:
